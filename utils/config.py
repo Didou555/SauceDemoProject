@@ -6,7 +6,7 @@ class ConfigReader:
 
     @staticmethod
     def read_config(section, key):
-        root_dir = os.path.join(os.path.dirname(__file__), '..')
+        root_dir = os.path.join(os.path.dirname(__file__), '../SauceDemoProject')
 
         config = configparser.ConfigParser()
         config.read(root_dir + '/config.ini')
