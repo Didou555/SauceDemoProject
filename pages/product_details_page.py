@@ -1,4 +1,4 @@
-from exercice1.pages.base_page import BasePage
+from pages.base_page import BasePage
 
 
 class ProductDetailsPage(BasePage):

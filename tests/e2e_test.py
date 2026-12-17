@@ -2,8 +2,8 @@ import allure
 import pytest
 from pytest_check import check
 
-from exercice1.tests.base_test import BaseTest
-from exercice1.utils.config import ConfigReader
+from tests.base_test import BaseTest
+from utils.config import ConfigReader
 
 standard_username = ConfigReader.read_config("login", "standard_username")
 problem_username = ConfigReader.read_config("login", "problem_username")

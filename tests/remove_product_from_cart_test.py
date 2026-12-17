@@ -1,5 +1,5 @@
-from exercice1.tests.base_test import BaseTest
-from exercice1.utils.config import ConfigReader
+from tests.base_test import BaseTest
+from utils.config import ConfigReader
 
 
 class TestRemoveProductFromCart(BaseTest):

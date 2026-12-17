@@ -1,6 +1,6 @@
 from playwright.sync_api import expect
 
-from exercice1.pages.base_page import BasePage
+from pages.base_page import BasePage
 
 
 class OverviewPage(BasePage):
