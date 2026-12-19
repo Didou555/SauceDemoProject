@@ -9,6 +9,7 @@ class LoginPage (BasePage):
     USERNAME_FIELD = "#user-name"
     PASSWORD_FIELD = "#password"
     LOGIN_BTN = "#login-button"
+    ERROR_LOGIN_MSG = ".error-message-container"
 
     def login(self, username, password):
         self.fill_text(self.USERNAME_FIELD, username)
