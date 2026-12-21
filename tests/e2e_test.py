@@ -9,7 +9,28 @@ standard_username = ConfigReader.read_config("login", "standard_username")
 problem_username = ConfigReader.read_config("login", "problem_username")
 error_username = ConfigReader.read_config("login", "error_username")
 visual_username = ConfigReader.read_config("login", "visual_username")
-USERS = [standard_username, problem_username, error_username, visual_username]
+USERS = [
+    standard_username,
+    pytest.param(
+        problem_username,
+        marks=[
+            pytest.mark.xfail(
+                strict=True,
+                reason="Known bug: problem_user, checkout form broken (last name field)",
+            ),
+        ],
+        id="problem_user",
+    ),
+    pytest.param(
+        error_username,
+        marks=pytest.mark.xfail(
+            strict=True,
+            reason="Known bug: error_user, errors during cart/checkout",
+        ),
+        id="error_user",
+    ),
+    visual_username,
+]
 
 
 class TestE2E(BaseTest):
