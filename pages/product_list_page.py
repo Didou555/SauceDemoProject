@@ -10,7 +10,7 @@ class ProductListPage (BasePage):
     ADD_TO_CART = ".btn_inventory"
     INVENTORY_ITEM_DESCRIPTION = ".inventory_item_description"
     LINK_TO_CART = ".shopping_cart_link"
-    INVENTORY_URL = "https://www.saucedemo.com/inventory.html"
+    INVENTORY_URL = "/inventory.html"
 
     def go_to_product_details_page(self, product_name):
         products_list = self.get_locator(self.INVENTORY_ITEM_DESCRIPTION)

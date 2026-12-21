@@ -21,7 +21,7 @@ def pytest_runtest_makereport(item, call):
 def setup(request, page):
     # `page` is the pytest-playwright fixture: it is closed automatically,
     # even when goto() fails, and it supports --tracing / --screenshot / --video.
-    page.goto("https://www.saucedemo.com/")
+    page.goto("/")
 
     # Tests that are not inside a class (no instance) do not use the page objects.
     instance = request.instance

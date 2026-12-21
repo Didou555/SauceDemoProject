@@ -9,7 +9,7 @@ class OverviewPage(BasePage):
 
     FINISH_BTN = "#finish"
     CANCEL_BTN = "#cancel"
-    OVERVIEW_URL = "https://www.saucedemo.com/checkout-step-two.html"
+    OVERVIEW_URL = "/checkout-step-two.html"
 
     def verify_page_opened(self):
         expect(
