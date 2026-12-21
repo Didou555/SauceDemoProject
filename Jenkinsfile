@@ -3,7 +3,7 @@ pipeline {
     options { timestamps(); timeout(time: 30, unit: 'MINUTES') }
     parameters {
         choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'], description: 'Navigateur')
-        string(name: 'PYTEST_ARGS', defaultValue: '', description: 'Ex: -m smoke ou -k login')
+        string(name: 'PYTEST_ARGS', defaultValue: '', description: 'Ex: -m smoke ou -m regression')
     }
     stages {
         stage('Setup') {

@@ -1,7 +1,10 @@
+import pytest
+
 from tests.base_test import BaseTest
 from utils.config import ConfigReader
 
 
+@pytest.mark.regression
 class TestRemoveProductFromCart(BaseTest):
     def test_remove_product_from_cart(self):
         # Log-in

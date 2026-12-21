@@ -4,10 +4,11 @@ from playwright.sync_api import expect
 from tests.base_test import BaseTest
 from utils.config import ConfigReader
 
-USERS = ("standard_username", "error_username",
+USERS = (pytest.param("standard_username", marks=pytest.mark.smoke), "error_username",
          "problem_username", "performance_glitch_username")
 
 
+@pytest.mark.regression
 class TestLogin(BaseTest):
     @pytest.mark.parametrize("username", USERS)
     def test_login(self, username):

@@ -1,9 +1,13 @@
+import pytest
+
 from tests.base_test import BaseTest
 from utils.config import ConfigReader
 
 
+@pytest.mark.regression
 class TestAddProductToCart(BaseTest):
 
+    @pytest.mark.smoke
     def test_add_product_to_cart(self):
         # Log-in
         username = ConfigReader.read_config("login", "standard_username")

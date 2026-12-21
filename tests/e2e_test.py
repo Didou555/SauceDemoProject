@@ -10,7 +10,7 @@ problem_username = ConfigReader.read_config("login", "problem_username")
 error_username = ConfigReader.read_config("login", "error_username")
 visual_username = ConfigReader.read_config("login", "visual_username")
 USERS = [
-    standard_username,
+    pytest.param(standard_username, marks=pytest.mark.smoke, id="standard_user"),
     pytest.param(
         problem_username,
         marks=[
@@ -33,6 +33,7 @@ USERS = [
 ]
 
 
+@pytest.mark.regression
 class TestE2E(BaseTest):
     @pytest.mark.parametrize("username", USERS)
     def test_e2e(self, username):
