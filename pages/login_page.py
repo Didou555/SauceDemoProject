@@ -1,3 +1,4 @@
+import allure
 from pages.base_page import BasePage
 from playwright.sync_api import Page
 
@@ -12,6 +13,9 @@ class LoginPage (BasePage):
     ERROR_LOGIN_MSG = ".error-message-container"
 
     def login(self, username, password):
-        self.fill_text(self.USERNAME_FIELD, username)
-        self.fill_text(self.PASSWORD_FIELD, password)
-        self.click(self.LOGIN_BTN)
+        # Manual step instead of @allure.step: the decorator would attach the
+        # password as a step parameter in the report.
+        with allure.step(f"Log in as {username}"):
+            self.fill_text(self.USERNAME_FIELD, username)
+            self.fill_text(self.PASSWORD_FIELD, password)
+            self.click(self.LOGIN_BTN)

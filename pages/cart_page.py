@@ -1,3 +1,5 @@
+import allure
+
 from pages.base_page import BasePage
 from playwright.sync_api import Page
 
@@ -12,6 +14,7 @@ class CartPage(BasePage):
     CART_ITEM_LABEL = ".cart_item_label"
     INVENTORY_ITEM_NAME = ".inventory_item_name"
 
+    @allure.step("Remove {product_name} from the cart")
     def remove_product_from_cart(self, product_name):
         products_list = self.get_locator(self.CART_ITEM_LABEL)
         for i in self.range_list_count(products_list):
@@ -22,12 +25,15 @@ class CartPage(BasePage):
                 self.click(remove_product)
                 break
 
+    @allure.step("Continue shopping")
     def continue_shopping_cart(self):
         self.click(self.CONTINUE_SHOPPING_BTN)
 
+    @allure.step("Start the checkout")
     def checkout_cart(self):
         self.click(self.CHECKOUT_BTN)
 
+    @allure.step("Count the products in the cart")
     def number_products_in_cart(self):
         return self.get_locator(self.CART_ITEM_LABEL).count()
 

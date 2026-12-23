@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page, expect
 
 from pages.base_page import BasePage
@@ -14,6 +15,7 @@ class FinalPage(BasePage):
     def get_thank_you_message(self):
         return self.get_text(self.get_locator(self.THANK_YOU_MESSAGE))
 
+    @allure.step("Verify that the order is completed")
     def verify_order_completed(self):
         expect(
             self.get_locator(self.THANK_YOU_MESSAGE),

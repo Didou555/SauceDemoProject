@@ -1,3 +1,7 @@
+import os
+import platform
+from importlib.metadata import version
+
 import allure
 import pytest
 
@@ -15,6 +19,27 @@ def pytest_runtest_makereport(item, call):
     """Keep the result of each phase on the test item (used to detect failures)."""
     outcome = yield
     setattr(item, "rep_" + call.when, outcome.get_result())
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """Write environment.properties so the Allure report shows the run environment."""
+    config = session.config
+    results_dir = config.getoption("allure_report_dir", default=None)
+    if not results_dir:
+        return
+    browsers = config.getoption("browser", default=None) or ["chromium"]
+    properties = {
+        "Browser": ", ".join(browsers),
+        "Base.URL": config.getini("base_url"),
+        "Python": platform.python_version(),
+        "OS": platform.platform(),
+        "Playwright": version("playwright"),
+        "Pytest": version("pytest"),
+    }
+    os.makedirs(results_dir, exist_ok=True)
+    with open(os.path.join(results_dir, "environment.properties"), "w", encoding="utf-8") as f:
+        for key, value in properties.items():
+            f.write(f"{key}={value}\n")
 
 
 @pytest.fixture(scope="function", autouse=True)

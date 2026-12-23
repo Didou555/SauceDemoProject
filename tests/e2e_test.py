@@ -34,7 +34,14 @@ USERS = [
 
 
 @pytest.mark.regression
+@allure.epic("SauceDemo")
+@allure.feature("Checkout")
+@allure.link("https://www.saucedemo.com/", name="SauceDemo")
 class TestE2E(BaseTest):
+    @allure.story("Complete purchase")
+    @allure.title("Complete a purchase as {username}")
+    @allure.description("Log in, add two products through their details pages, fill the checkout form, finish the order and verify the confirmation.")
+    @allure.severity(allure.severity_level.CRITICAL)
     @pytest.mark.parametrize("username", USERS)
     def test_e2e(self, username):
         # Log-in
@@ -62,20 +69,19 @@ class TestE2E(BaseTest):
         # Fill all the field in the checkout page,
         # then click on "Continue" to go to the overview page
         # and then click on "Finish".
-        with check, allure.step("Enter the first name"):
+        with check:
             self.checkout_page.fill_first_name("David")
 
-        with check, allure.step("Enter the last name"):
+        with check:
             self.checkout_page.fill_last_name("Uzan")
 
-        with check, allure.step("Enter the postal code"):
+        with check:
             self.checkout_page.fill_postal_code("95200")
 
         # No check here: the test cannot go on if this page does not open.
-        with allure.step("Continue to the overview page"):
-            self.checkout_page.click_continue()
-            self.overview_page.verify_page_opened()
+        self.checkout_page.click_continue()
+        self.overview_page.verify_page_opened()
 
-        with check, allure.step("Complete the order"):
+        with check:
             self.overview_page.click_finish()
             self.final_page.verify_order_completed()

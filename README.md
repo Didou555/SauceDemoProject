@@ -28,7 +28,7 @@ Versions from `requirements.txt`:
 │   ├── overview_page.py         # Order overview: verify page, finish, cancel
 │   └── final_page.py            # Order confirmation page
 ├── tests/
-│   ├── conftest.py              # Autouse fixture: opens the base URL, creates the page objects, attaches a screenshot on failure
+│   ├── conftest.py              # Autouse fixture: opens the base URL, creates the page objects, attaches a screenshot on failure; writes environment.properties
 │   ├── base_test.py             # BaseTest: declares the page object attributes used by the test classes
 │   ├── login_test.py            # Login tests
 │   ├── add_product_to_cart_test.py
@@ -99,7 +99,7 @@ To open the report (the [Allure CLI](https://allurereport.org/docs/install/) mus
 allure serve allure-results
 ```
 
-A screenshot is attached to the report when a test fails. The E2E test uses `allure.step` for the checkout, overview and order completion steps.
+A screenshot is attached to the report when a test fails. Page object actions are recorded as `allure.step`. Tests carry epic, feature, story, severity, title and description labels, and `environment.properties` lists the run environment (browser, base URL, Python, OS, Playwright and pytest versions).
 
 ![Allure report](docs/allure-report.png)
 

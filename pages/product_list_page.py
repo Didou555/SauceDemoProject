@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page
 from pages.base_page import BasePage
 
@@ -12,6 +13,7 @@ class ProductListPage (BasePage):
     LINK_TO_CART = ".shopping_cart_link"
     INVENTORY_URL = "/inventory.html"
 
+    @allure.step("Open the details page of {product_name}")
     def go_to_product_details_page(self, product_name):
         products_list = self.get_locator(self.INVENTORY_ITEM_DESCRIPTION)
         for i in self.range_list_count(products_list):
@@ -22,6 +24,7 @@ class ProductListPage (BasePage):
                 self.click(go_to_product_details_page)
                 break
 
+    @allure.step("Add {product_name} to the cart from the products list")
     def add_to_cart(self, product_name):
         products_list = self.get_locator(self.INVENTORY_ITEM_DESCRIPTION)
         for i in self.range_list_count(products_list):
@@ -32,5 +35,6 @@ class ProductListPage (BasePage):
                 self.click(add_to_cart)
                 break
 
+    @allure.step("Go to the cart")
     def go_to_cart(self):
         self.click(self.LINK_TO_CART)

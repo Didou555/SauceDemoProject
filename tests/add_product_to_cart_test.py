@@ -1,3 +1,4 @@
+import allure
 import pytest
 
 from tests.base_test import BaseTest
@@ -5,9 +6,16 @@ from utils.config import ConfigReader
 
 
 @pytest.mark.regression
+@allure.epic("SauceDemo")
+@allure.feature("Cart")
+@allure.link("https://www.saucedemo.com/", name="SauceDemo")
 class TestAddProductToCart(BaseTest):
 
     @pytest.mark.smoke
+    @allure.story("Add products to cart")
+    @allure.title("Add two products to the cart")
+    @allure.description("Log in as standard_user, add 'Sauce Labs Backpack' and 'Sauce Labs Bike Light' from the products list and check that both are in the cart.")
+    @allure.severity(allure.severity_level.NORMAL)
     def test_add_product_to_cart(self):
         # Log-in
         username = ConfigReader.read_config("login", "standard_username")
