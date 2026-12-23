@@ -1,0 +1,127 @@
+# SauceDemo Test Automation
+
+Automated UI tests for [SauceDemo](https://www.saucedemo.com/), written in Python with pytest and Playwright. Test results are reported with Allure.
+
+## Tech stack
+
+Versions from `requirements.txt`:
+
+- Python
+- playwright 1.66.0
+- pytest 9.2.0
+- pytest-playwright 0.10.0
+- allure-pytest 2.16.2
+- allure-python-commons 2.16.2
+- pytest-check 3.2.0
+
+## Project structure
+
+```
+.
+├── pages/
+│   ├── base_page.py             # BasePage: wrapper around Playwright actions (click, fill, get text, locators)
+│   ├── login_page.py            # Login form and login error message
+│   ├── product_list_page.py     # Inventory page: open product details, add to cart, go to cart
+│   ├── product_details_page.py  # Product details: add/remove from cart, back to products
+│   ├── cart_page.py             # Cart: remove product, continue shopping, checkout, count products
+│   ├── checkout_page.py         # Checkout form: first name, last name, postal code
+│   ├── overview_page.py         # Order overview: verify page, finish, cancel
+│   └── final_page.py            # Order confirmation page
+├── tests/
+│   ├── conftest.py              # Autouse fixture: opens the base URL, creates the page objects, attaches a screenshot on failure
+│   ├── base_test.py             # BaseTest: declares the page object attributes used by the test classes
+│   ├── login_test.py            # Login tests
+│   ├── add_product_to_cart_test.py
+│   ├── remove_product_from_cart_test.py
+│   └── e2e_test.py              # Purchase flow from login to order confirmation
+├── utils/
+│   └── config.py                # ConfigReader: reads values from config.ini
+├── config.ini                   # User names and passwords used by the tests
+├── pytest.ini                   # pytest options, markers and base_url
+├── requirements.txt             # Python dependencies
+└── Jenkinsfile                  # Jenkins pipeline
+```
+
+## Test coverage
+
+`python -m pytest --collect-only -q` collects 14 tests (with the default browser, chromium).
+
+- **Login (8 tests)**: successful login with `standard_user`, `error_user`, `problem_user` and `performance_glitch_user`; error messages for a locked-out user, an unknown user, a missing username and a missing password.
+- **Add to cart (1 test)**: adds two products from the product list and checks that both are in the cart.
+- **Remove from cart (1 test)**: adds two products, removes them one by one from the cart and checks the product count.
+- **End-to-end (4 tests)**: login, add two products through their details pages, checkout, fill the form, finish the order and verify the confirmation. Run with `standard_user`, `problem_user`, `error_user` and `visual_user`.
+
+Two E2E cases are marked `xfail(strict=True)` because of known bugs:
+
+- `problem_user`: the checkout form is broken (last name field).
+- `error_user`: errors occur during cart/checkout.
+
+With `strict=True`, the run fails if one of these cases unexpectedly passes.
+
+## Setup
+
+On Windows:
+
+```
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m playwright install
+```
+
+## Running the tests
+
+```
+# All tests
+python -m pytest
+
+# Smoke tests only
+python -m pytest -m smoke
+
+# Regression tests only
+python -m pytest -m regression
+
+# Choose the browser
+python -m pytest --browser chromium
+python -m pytest --browser firefox
+python -m pytest --browser webkit
+```
+
+The `smoke` and `regression` markers are declared in `pytest.ini`, and `--strict-markers` is enabled. `--browser` is provided by pytest-playwright.
+
+## Allure report
+
+`pytest.ini` sets `--alluredir=allure-results --clean-alluredir`, so results are written to `allure-results/`, which is emptied at the start of each run.
+
+To open the report (the [Allure CLI](https://allurereport.org/docs/install/) must be installed):
+
+```
+allure serve allure-results
+```
+
+A screenshot is attached to the report when a test fails. The E2E test uses `allure.step` for the checkout, overview and order completion steps.
+
+![Allure report](docs/allure-report.png)
+
+## Jenkins
+
+The `Jenkinsfile` defines a declarative pipeline with `agent any`, a 30-minute timeout and timestamps. The steps use `bat`, so the job needs a Windows node.
+
+Parameters:
+
+- `BROWSER`: `chromium` (default), `firefox` or `webkit`.
+- `PYTEST_ARGS`: extra pytest arguments, empty by default (for example `-m smoke` or `-m regression`).
+
+Stages:
+
+- **Setup**: creates `.venv`, installs `requirements.txt`, and runs `playwright install` for the selected browser.
+- **Tests**: deletes `allure-results` if it exists, then runs pytest with `--browser`, `--alluredir=allure-results` and `PYTEST_ARGS`.
+
+After the stages, a `post { always }` block publishes the results from `allure-results` with the Allure Jenkins plugin.
+
+## Design notes
+
+- **Page Object Model**: each page has its own class in `pages/`, all inheriting from `BasePage`, which wraps the Playwright calls. Tests use the page objects created in `tests/conftest.py`.
+- **Configuration**: user names and passwords are stored in `config.ini` and read through `utils/config.py`.
+- **Base URL**: `base_url` is set in `pytest.ini`; the autouse fixture opens it with `page.goto("/")`.
+- **Markers**: `smoke` (fast tests covering the critical user flows) and `regression` (full regression suite), declared in `pytest.ini`. Every test class is marked `regression`; a subset is also marked `smoke`.
