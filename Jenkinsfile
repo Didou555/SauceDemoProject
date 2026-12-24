@@ -2,8 +2,8 @@ pipeline {
     agent any
     options { timestamps(); timeout(time: 30, unit: 'MINUTES') }
     parameters {
-        choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'], description: 'Navigateur')
-        string(name: 'PYTEST_ARGS', defaultValue: '', description: 'Ex: -m smoke ou -m regression')
+        choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'], description: 'Browser')
+        string(name: 'PYTEST_ARGS', defaultValue: '', description: 'e.g. -m smoke or -m regression')
     }
     stages {
         stage('Setup') {

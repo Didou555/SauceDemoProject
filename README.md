@@ -6,7 +6,7 @@ Automated UI tests for [SauceDemo](https://www.saucedemo.com/), written in Pytho
 
 Versions from `requirements.txt`:
 
-- Python
+- Python 3.13.15
 - playwright 1.66.0
 - pytest 9.2.0
 - pytest-playwright 0.10.0
@@ -44,17 +44,18 @@ Versions from `requirements.txt`:
 
 ## Test coverage
 
-`python -m pytest --collect-only -q` collects 14 tests (with the default browser, chromium).
+The suite is organized by feature. `python -m pytest --collect-only -q` lists every collected test.
 
-- **Login (8 tests)**: successful login with `standard_user`, `error_user`, `problem_user` and `performance_glitch_user`; error messages for a locked-out user, an unknown user, a missing username and a missing password.
-- **Add to cart (1 test)**: adds two products from the product list and checks that both are in the cart.
-- **Remove from cart (1 test)**: adds two products, removes them one by one from the cart and checks the product count.
-- **End-to-end (4 tests)**: login, add two products through their details pages, checkout, fill the form, finish the order and verify the confirmation. Run with `standard_user`, `problem_user`, `error_user` and `visual_user`.
+- **Login**: successful login with `standard_user`, `error_user`, `problem_user` and `performance_glitch_user`; error messages for a locked-out user, an unknown user, a wrong password, a missing username, a missing password and missing credentials; case sensitivity of the username and the password; spaces around the username; masked password field; visibility of the login form elements; `performance_glitch_user` logging in within a timeout.
+- **Add to cart**: adding products from the product list and from the product details page; empty cart at the start; products kept in the cart after navigation; the add button turning into a remove button; adding products as `problem_user` and `error_user`.
+- **Remove from cart**: removing products from the cart and from the product details page; removing one product among several; adding a product again after removal; the button resetting after removal; removing products as `problem_user` and `error_user`; checkout with an empty cart.
+- **Checkout and end-to-end**: full purchase from login to order confirmation with `standard_user`, `problem_user`, `error_user`, `visual_user` and `performance_glitch_user`; cancelling the checkout from the information page and from the overview page; empty cart after completing a purchase.
 
-Two E2E cases are marked `xfail(strict=True)` because of known bugs:
+Known bugs are marked `xfail(strict=True)` with the reason:
 
-- `problem_user`: the checkout form is broken (last name field).
-- `error_user`: errors occur during cart/checkout.
+- `problem_user`, end-to-end purchase: the checkout form is broken (last name field).
+- `error_user`, end-to-end purchase: errors occur during cart/checkout.
+- Checkout with an empty cart: SauceDemo allows it.
 
 With `strict=True`, the run fails if one of these cases unexpectedly passes.
 
