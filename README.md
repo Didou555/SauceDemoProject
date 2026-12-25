@@ -6,7 +6,7 @@ Automated UI tests for [SauceDemo](https://www.saucedemo.com/), written in Pytho
 
 Versions from `requirements.txt`:
 
-- Python 3.13.15
+- Python 3.13+
 - playwright 1.66.0
 - pytest 9.2.0
 - pytest-playwright 0.10.0
@@ -66,6 +66,15 @@ On Windows:
 ```
 py -m venv .venv
 .venv\Scripts\activate
+pip install -r requirements.txt
+python -m playwright install
+```
+
+On macOS / Linux:
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 python -m playwright install
 ```
