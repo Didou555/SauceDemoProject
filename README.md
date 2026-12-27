@@ -36,6 +36,9 @@ Versions from `requirements.txt`:
 │   └── e2e_test.py              # Purchase flow from login to order confirmation
 ├── utils/
 │   └── config.py                # ConfigReader: reads values from config.ini
+├── docs/
+│   ├── STD_SauceDemo.xlsx       # Software Test Description (test cases)
+│   └── allure-report.png        # Allure report screenshot
 ├── config.ini                   # User names and passwords used by the tests
 ├── pytest.ini                   # pytest options, markers and base_url
 ├── requirements.txt             # Python dependencies
@@ -58,6 +61,10 @@ Known bugs are marked `xfail(strict=True)` with the reason:
 - Checkout with an empty cart: SauceDemo allows it.
 
 With `strict=True`, the run fails if one of these cases unexpectedly passes.
+
+## Test documentation (STD)
+
+The [Software Test Description](docs/STD_SauceDemo.xlsx) lists 39 test cases, with preconditions, steps, test data, expected results, priority and the matching automated test.
 
 ## Setup
 
