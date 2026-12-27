@@ -1,3 +1,5 @@
+[![Tests](https://github.com/Didou555/SauceDemoProject/actions/workflows/tests.yml/badge.svg)](https://github.com/Didou555/SauceDemoProject/actions/workflows/tests.yml)
+
 # SauceDemo Test Automation
 
 Automated UI tests for [SauceDemo](https://www.saucedemo.com/), written in Python with pytest and Playwright. Test results are reported with Allure.
@@ -135,6 +137,12 @@ Stages:
 - **Tests**: deletes `allure-results` if it exists, then runs pytest with `--browser`, `--alluredir=allure-results` and `PYTEST_ARGS`.
 
 After the stages, a `post { always }` block publishes the results from `allure-results` with the Allure Jenkins plugin.
+
+## GitHub Actions
+
+The workflow `.github/workflows/tests.yml` runs on every push, pull request and manual run (`workflow_dispatch`). It uses `ubuntu-latest` with Python 3.13, a 30-minute timeout, installs `requirements.txt` and Chromium (`python -m playwright install --with-deps chromium`), then runs `python -m pytest --browser chromium`.
+
+The `allure-results` folder is uploaded as the `allure-results` artifact, even when tests fail. Download it from the run page and open it with `allure serve`.
 
 ## Design notes
 
