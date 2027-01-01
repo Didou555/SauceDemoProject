@@ -37,4 +37,18 @@ class CartPage(BasePage):
     def number_products_in_cart(self):
         return self.get_locator(self.CART_ITEM_LABEL).count()
 
+    def cart_items(self):
+        """Locator of the products in the cart (for assertions such as to_have_count)."""
+        return self.get_locator(self.CART_ITEM_LABEL)
+
+    @allure.step("Get the names of the products in the cart")
+    def get_product_names(self):
+        items = self.cart_items()
+        return [self.get_text(self.get_child(self.get_nth(items, i), self.INVENTORY_ITEM_NAME))
+                for i in self.range_list_count(items)]
+
+    @allure.step("Get the name of the only product in the cart")
+    def get_single_product_name(self):
+        return self.get_text(self.get_locator(self.INVENTORY_ITEM_NAME))
+
 

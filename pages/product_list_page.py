@@ -35,6 +35,11 @@ class ProductListPage (BasePage):
                 self.click(add_to_cart)
                 break
 
+    def first_product_cart_button(self):
+        """Locator of the 'Add to cart' / 'Remove' button of the first product of the list."""
+        first_product = self.get_nth(self.get_locator(self.INVENTORY_ITEM_DESCRIPTION), 0)
+        return self.get_child(first_product, self.ADD_TO_CART)
+
     @allure.step("Go to the cart")
     def go_to_cart(self):
         self.click(self.LINK_TO_CART)

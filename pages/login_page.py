@@ -12,6 +12,15 @@ class LoginPage (BasePage):
     LOGIN_BTN = "#login-button"
     ERROR_LOGIN_MSG = ".error-message-container"
 
+    def username_field(self):
+        return self.get_locator(self.USERNAME_FIELD)
+
+    def password_field(self):
+        return self.get_locator(self.PASSWORD_FIELD)
+
+    def login_button(self):
+        return self.get_locator(self.LOGIN_BTN)
+
     def login(self, username, password):
         # Manual step instead of @allure.step: the decorator would attach the
         # password as a step parameter in the report.

@@ -30,10 +30,7 @@ class TestAddProductToCart(BaseTest):
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         self.products_list_page.add_to_cart("Sauce Labs Bike Light")
         self.products_list_page.go_to_cart()
-        products_list_name_in_cart = []
-        products_list_in_cart_locator = self.cart_page.get_locator(self.cart_page.CART_ITEM_LABEL)
-        for i in self.cart_page.range_list_count(products_list_in_cart_locator):
-            products_list_name_in_cart.append(self.cart_page.get_text(self.cart_page.get_nth(self.cart_page.get_locator(self.cart_page.INVENTORY_ITEM_NAME), i)))
+        products_list_name_in_cart = self.cart_page.get_product_names()
         assert "Sauce Labs Backpack" in products_list_name_in_cart
         assert "Sauce Labs Bike Light" in products_list_name_in_cart
 
@@ -51,10 +48,10 @@ class TestAddProductToCart(BaseTest):
         self.product_details_page.click_back_to_products()
         self.products_list_page.go_to_cart()
         expect(
-            self.cart_page.get_locator(self.cart_page.CART_ITEM_LABEL),
+            self.cart_page.cart_items(),
             "The cart does not contain exactly 1 product(s)",
         ).to_have_count(1)
-        assert (self.cart_page.get_text(self.cart_page.get_locator(self.cart_page.INVENTORY_ITEM_NAME))
+        assert (self.cart_page.get_single_product_name()
                 == "Sauce Labs Backpack")
 
     @allure.story("Add products to cart")
@@ -87,10 +84,10 @@ class TestAddProductToCart(BaseTest):
         self.product_details_page.click_back_to_products()
         self.products_list_page.go_to_cart()
         expect(
-            self.cart_page.get_locator(self.cart_page.CART_ITEM_LABEL),
+            self.cart_page.cart_items(),
             "The cart does not contain exactly 1 product(s)",
         ).to_have_count(1)
-        assert (self.cart_page.get_text(self.cart_page.get_locator(self.cart_page.INVENTORY_ITEM_NAME))
+        assert (self.cart_page.get_single_product_name()
                 == "Sauce Labs Backpack")
 
     @allure.story("Add products to cart")
@@ -104,10 +101,8 @@ class TestAddProductToCart(BaseTest):
         self.login_page.login(username, password)
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         # "Sauce Labs Backpack" is the first product of the list.
-        products_list = self.products_list_page.get_locator(self.products_list_page.INVENTORY_ITEM_DESCRIPTION)
-        first_product = self.products_list_page.get_nth(products_list, 0)
         expect(
-            self.products_list_page.get_child(first_product, self.products_list_page.ADD_TO_CART),
+            self.products_list_page.first_product_cart_button(),
             "The button did not change to 'Remove' after adding the product",
         ).to_have_text("Remove")
 
@@ -125,6 +120,6 @@ class TestAddProductToCart(BaseTest):
         self.products_list_page.add_to_cart("Sauce Labs Bike Light")
         self.products_list_page.go_to_cart()
         expect(
-            self.cart_page.get_locator(self.cart_page.CART_ITEM_LABEL),
+            self.cart_page.cart_items(),
             "The cart does not contain exactly 2 product(s)",
         ).to_have_count(2)

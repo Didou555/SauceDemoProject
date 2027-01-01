@@ -78,7 +78,7 @@ class TestRemoveProductFromCart(BaseTest):
         self.products_list_page.go_to_cart()
         self.cart_page.remove_product_from_cart("Sauce Labs Backpack")
         assert self.cart_page.number_products_in_cart() == 1
-        assert (self.cart_page.get_text(self.cart_page.get_locator(self.cart_page.INVENTORY_ITEM_NAME))
+        assert (self.cart_page.get_single_product_name()
                 == "Sauce Labs Bike Light")
 
     @allure.story("Remove products from cart")
@@ -97,10 +97,10 @@ class TestRemoveProductFromCart(BaseTest):
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         self.products_list_page.go_to_cart()
         expect(
-            self.cart_page.get_locator(self.cart_page.CART_ITEM_LABEL),
+            self.cart_page.cart_items(),
             "The cart does not contain exactly 1 product(s)",
         ).to_have_count(1)
-        assert (self.cart_page.get_text(self.cart_page.get_locator(self.cart_page.INVENTORY_ITEM_NAME))
+        assert (self.cart_page.get_single_product_name()
                 == "Sauce Labs Backpack")
 
     @allure.story("Remove products from cart")
@@ -117,10 +117,8 @@ class TestRemoveProductFromCart(BaseTest):
         self.cart_page.remove_product_from_cart("Sauce Labs Backpack")
         self.cart_page.continue_shopping_cart()
         # "Sauce Labs Backpack" is the first product of the list.
-        products_list = self.products_list_page.get_locator(self.products_list_page.INVENTORY_ITEM_DESCRIPTION)
-        first_product = self.products_list_page.get_nth(products_list, 0)
         expect(
-            self.products_list_page.get_child(first_product, self.products_list_page.ADD_TO_CART),
+            self.products_list_page.first_product_cart_button(),
             "The button did not go back to 'Add to cart' after removing the product",
         ).to_have_text("Add to cart")
 

@@ -145,7 +145,7 @@ class TestLogin(BaseTest):
     @allure.severity(allure.severity_level.MINOR)
     def test_password_field_is_masked(self):
         expect(
-            self.login_page.get_locator(self.login_page.PASSWORD_FIELD),
+            self.login_page.password_field(),
             "The password field is not masked",
         ).to_have_attribute("type", "password")
 
@@ -154,11 +154,11 @@ class TestLogin(BaseTest):
     @allure.description("Open the login page and check that the username field, the password field and the login button are visible.")
     @allure.severity(allure.severity_level.MINOR)
     def test_login_page_elements_are_visible(self):
-        expect(self.login_page.get_locator(self.login_page.USERNAME_FIELD),
+        expect(self.login_page.username_field(),
                "The username field is not visible").to_be_visible()
-        expect(self.login_page.get_locator(self.login_page.PASSWORD_FIELD),
+        expect(self.login_page.password_field(),
                "The password field is not visible").to_be_visible()
-        expect(self.login_page.get_locator(self.login_page.LOGIN_BTN),
+        expect(self.login_page.login_button(),
                "The login button is not visible").to_be_visible()
 
     @allure.story("Successful login")

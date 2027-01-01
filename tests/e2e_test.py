@@ -107,7 +107,7 @@ class TestE2E(BaseTest):
             "The cart page did not open",
         ).to_have_url("/cart.html")
         expect(
-            self.cart_page.get_locator(self.cart_page.CART_ITEM_LABEL),
+            self.cart_page.cart_items(),
             "The cart does not contain exactly 1 product(s)",
         ).to_have_count(1)
 
