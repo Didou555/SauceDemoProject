@@ -15,6 +15,10 @@ class FinalPage(BasePage):
     def get_thank_you_message(self):
         return self.get_text(self.get_locator(self.THANK_YOU_MESSAGE))
 
+    @allure.step("Go back to the products list")
+    def click_back_home(self):
+        self.click(self.BACK_HOME_BTN)
+
     @allure.step("Verify that the order is completed")
     def verify_order_completed(self):
         expect(

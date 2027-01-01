@@ -169,7 +169,7 @@ class TestE2E(BaseTest):
         self.final_page.verify_order_completed()
 
         # Go back to the products list and check the cart.
-        self.final_page.click(self.final_page.BACK_HOME_BTN)
+        self.final_page.click_back_home()
         self.products_list_page.go_to_cart()
         expect(
             self.cart_page.page,

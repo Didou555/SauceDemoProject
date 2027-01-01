@@ -41,7 +41,7 @@ class TestLogin(BaseTest):
         username = ConfigReader.read_config("login", "locked_out_username")
         password = ConfigReader.read_config("login", "password")
         self.login_page.login(username, password)
-        assert (self.login_page.get_text(self.login_page.ERROR_LOGIN_MSG)
+        assert (self.login_page.get_error_message()
                 == "Epic sadface: Sorry, this user has been locked out.")
 
     @allure.story("Login error messages")
@@ -53,7 +53,7 @@ class TestLogin(BaseTest):
         username = ConfigReader.read_config("login", "unknown_username")
         password = ConfigReader.read_config("login", "password")
         self.login_page.login(username, password)
-        assert (self.login_page.get_text(self.login_page.ERROR_LOGIN_MSG)
+        assert (self.login_page.get_error_message()
                 == "Epic sadface: Username and password do not match any user in this service")
 
     @allure.story("Login error messages")
@@ -65,7 +65,7 @@ class TestLogin(BaseTest):
         username = ConfigReader.read_config("login", "no_username")
         password = ConfigReader.read_config("login", "password")
         self.login_page.login(username, password)
-        assert (self.login_page.get_text(self.login_page.ERROR_LOGIN_MSG)
+        assert (self.login_page.get_error_message()
                 == "Epic sadface: Username is required")
 
     @allure.story("Login error messages")
@@ -77,7 +77,7 @@ class TestLogin(BaseTest):
         username = ConfigReader.read_config("login", "standard_username")
         password = ConfigReader.read_config("login", "no_password")
         self.login_page.login(username, password)
-        assert (self.login_page.get_text(self.login_page.ERROR_LOGIN_MSG)
+        assert (self.login_page.get_error_message()
                 == "Epic sadface: Password is required")
 
     @allure.story("Login error messages")
@@ -88,7 +88,7 @@ class TestLogin(BaseTest):
         # Log-in
         username = ConfigReader.read_config("login", "standard_username")
         self.login_page.login(username, "wrong_password")
-        assert (self.login_page.get_text(self.login_page.ERROR_LOGIN_MSG)
+        assert (self.login_page.get_error_message()
                 == "Epic sadface: Username and password do not match any user in this service")
 
     @allure.story("Login error messages")
@@ -100,7 +100,7 @@ class TestLogin(BaseTest):
         username = ConfigReader.read_config("login", "no_username")
         password = ConfigReader.read_config("login", "no_password")
         self.login_page.login(username, password)
-        assert (self.login_page.get_text(self.login_page.ERROR_LOGIN_MSG)
+        assert (self.login_page.get_error_message()
                 == "Epic sadface: Username is required")
 
     @allure.story("Login error messages")
@@ -112,7 +112,7 @@ class TestLogin(BaseTest):
         username = ConfigReader.read_config("login", "standard_username").upper()
         password = ConfigReader.read_config("login", "password")
         self.login_page.login(username, password)
-        assert (self.login_page.get_text(self.login_page.ERROR_LOGIN_MSG)
+        assert (self.login_page.get_error_message()
                 == "Epic sadface: Username and password do not match any user in this service")
 
     @allure.story("Login error messages")
@@ -124,7 +124,7 @@ class TestLogin(BaseTest):
         username = ConfigReader.read_config("login", "standard_username")
         password = ConfigReader.read_config("login", "password").upper()
         self.login_page.login(username, password)
-        assert (self.login_page.get_text(self.login_page.ERROR_LOGIN_MSG)
+        assert (self.login_page.get_error_message()
                 == "Epic sadface: Username and password do not match any user in this service")
 
     @allure.story("Login error messages")
@@ -136,7 +136,7 @@ class TestLogin(BaseTest):
         username = ConfigReader.read_config("login", "standard_username")
         password = ConfigReader.read_config("login", "password")
         self.login_page.login(f" {username} ", password)
-        assert (self.login_page.get_text(self.login_page.ERROR_LOGIN_MSG)
+        assert (self.login_page.get_error_message()
                 == "Epic sadface: Username and password do not match any user in this service")
 
     @allure.story("Login page")
