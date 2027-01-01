@@ -30,7 +30,7 @@ Versions from `requirements.txt`:
 │   ├── overview_page.py         # Order overview: verify page, finish, cancel
 │   └── final_page.py            # Order confirmation page: thank-you message, back home
 ├── tests/
-│   ├── conftest.py              # Autouse fixture: opens the base URL, creates the page objects, attaches a screenshot on failure; writes environment.properties
+│   ├── conftest.py              # Fixtures: autouse setup (opens the base URL, creates the page objects, screenshot on failure), logged_in and username (login); writes environment.properties
 │   ├── base_test.py             # BaseTest: declares the page object attributes used by the test classes
 │   ├── login_test.py            # Login tests
 │   ├── add_product_to_cart_test.py
@@ -149,5 +149,6 @@ The `allure-results` folder is uploaded as the `allure-results` artifact, even w
 - **Page Object Model**: each page has its own class in `pages/`, all inheriting from `BasePage`, which wraps the Playwright calls. Tests use the page objects created in `tests/conftest.py`.
 - **Tests only call page methods**: selectors, locators and page URLs live in the page objects (`cart_page.get_product_names()`, `login_page.get_error_message()`, `cart_page.CART_URL`, ...). Tests never call `get_locator`, `get_nth` or `get_child`, nor write a selector or a URL themselves. Methods returning a locator (for example `cart_items()`) are there for Playwright `expect(...)` assertions.
 - **Configuration**: user names and passwords are stored in `config.ini` and read through `utils/config.py`.
+- **Login fixture**: the classes that need a logged-in user are marked `@pytest.mark.usefixtures("logged_in")`, so their tests start on the products list. The user is `standard_username` by default; a test can change it with `@pytest.mark.parametrize("username", ...)` (the values are keys of `config.ini`). `login_test.py` logs in explicitly because it tests the login itself.
 - **Base URL**: `base_url` is set in `pytest.ini`; the autouse fixture opens it with `page.goto("/")`.
 - **Markers**: `smoke` (fast tests covering the critical user flows) and `regression` (full regression suite), declared in `pytest.ini`. Every test class is marked `regression`; a subset is also marked `smoke`.

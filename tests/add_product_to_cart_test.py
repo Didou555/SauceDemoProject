@@ -3,7 +3,6 @@ import pytest
 from playwright.sync_api import expect
 
 from tests.base_test import BaseTest
-from utils.config import ConfigReader
 
 USERS = (
     pytest.param("problem_username", id="problem_user"),
@@ -15,6 +14,7 @@ USERS = (
 @allure.epic("SauceDemo")
 @allure.feature("Cart")
 @allure.link("https://www.saucedemo.com/", name="SauceDemo")
+@pytest.mark.usefixtures("logged_in")
 class TestAddProductToCart(BaseTest):
 
     @pytest.mark.smoke
@@ -23,10 +23,6 @@ class TestAddProductToCart(BaseTest):
     @allure.description("Log in as standard_user, add 'Sauce Labs Backpack' and 'Sauce Labs Bike Light' from the products list and check that both are in the cart.")
     @allure.severity(allure.severity_level.NORMAL)
     def test_add_product_to_cart(self):
-        # Log-in
-        username = ConfigReader.read_config("login", "standard_username")
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         self.products_list_page.add_to_cart("Sauce Labs Bike Light")
         self.products_list_page.go_to_cart()
@@ -39,10 +35,6 @@ class TestAddProductToCart(BaseTest):
     @allure.description("Log in as standard_user, open the details page of 'Sauce Labs Backpack', add it to the cart and check that it is in the cart.")
     @allure.severity(allure.severity_level.NORMAL)
     def test_add_product_from_details_page(self):
-        # Log-in
-        username = ConfigReader.read_config("login", "standard_username")
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
         self.products_list_page.go_to_product_details_page("Sauce Labs Backpack")
         self.product_details_page.click_add_to_cart()
         self.product_details_page.click_back_to_products()
@@ -59,10 +51,6 @@ class TestAddProductToCart(BaseTest):
     @allure.description("Log in as standard_user and check that the cart contains no product.")
     @allure.severity(allure.severity_level.MINOR)
     def test_cart_is_empty_at_start(self):
-        # Log-in
-        username = ConfigReader.read_config("login", "standard_username")
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
         self.products_list_page.go_to_cart()
         expect(
             self.cart_page.page,
@@ -75,10 +63,6 @@ class TestAddProductToCart(BaseTest):
     @allure.description("Add 'Sauce Labs Backpack', open the details page of another product, go back to the products list and check that the cart still contains the backpack.")
     @allure.severity(allure.severity_level.NORMAL)
     def test_product_stays_in_cart_after_navigation(self):
-        # Log-in
-        username = ConfigReader.read_config("login", "standard_username")
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         self.products_list_page.go_to_product_details_page("Sauce Labs Bike Light")
         self.product_details_page.click_back_to_products()
@@ -95,10 +79,6 @@ class TestAddProductToCart(BaseTest):
     @allure.description("Add 'Sauce Labs Backpack' from the products list and check that its button now shows 'Remove'.")
     @allure.severity(allure.severity_level.MINOR)
     def test_add_button_becomes_remove(self):
-        # Log-in
-        username = ConfigReader.read_config("login", "standard_username")
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         # "Sauce Labs Backpack" is the first product of the list.
         expect(
@@ -111,11 +91,7 @@ class TestAddProductToCart(BaseTest):
     @allure.description("Log in as problem_user or error_user, add two products from the products list and check that both are in the cart.")
     @allure.severity(allure.severity_level.NORMAL)
     @pytest.mark.parametrize("username", USERS)
-    def test_add_product_to_cart_with_other_users(self, username):
-        # Log-in
-        username = ConfigReader.read_config("login", username)
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
+    def test_add_product_to_cart_with_other_users(self):
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         self.products_list_page.add_to_cart("Sauce Labs Bike Light")
         self.products_list_page.go_to_cart()

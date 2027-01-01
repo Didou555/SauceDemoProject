@@ -4,17 +4,11 @@ from playwright.sync_api import expect
 from pytest_check import check
 
 from tests.base_test import BaseTest
-from utils.config import ConfigReader
 
-standard_username = ConfigReader.read_config("login", "standard_username")
-problem_username = ConfigReader.read_config("login", "problem_username")
-error_username = ConfigReader.read_config("login", "error_username")
-visual_username = ConfigReader.read_config("login", "visual_username")
-performance_glitch_username = ConfigReader.read_config("login", "performance_glitch_username")
 USERS = [
-    pytest.param(standard_username, marks=pytest.mark.smoke, id="standard_user"),
+    pytest.param("standard_username", marks=pytest.mark.smoke, id="standard_user"),
     pytest.param(
-        problem_username,
+        "problem_username",
         marks=[
             pytest.mark.xfail(
                 strict=True,
@@ -24,15 +18,15 @@ USERS = [
         id="problem_user",
     ),
     pytest.param(
-        error_username,
+        "error_username",
         marks=pytest.mark.xfail(
             strict=True,
             reason="Known bug: error_user, errors during cart/checkout",
         ),
         id="error_user",
     ),
-    visual_username,
-    performance_glitch_username,
+    pytest.param("visual_username", id="visual_user"),
+    pytest.param("performance_glitch_username", id="performance_glitch_user"),
 ]
 
 
@@ -40,17 +34,14 @@ USERS = [
 @allure.epic("SauceDemo")
 @allure.feature("Checkout")
 @allure.link("https://www.saucedemo.com/", name="SauceDemo")
+@pytest.mark.usefixtures("logged_in")
 class TestE2E(BaseTest):
     @allure.story("Complete purchase")
     @allure.title("Complete a purchase as {username}")
     @allure.description("Log in, add two products through their details pages, fill the checkout form, finish the order and verify the confirmation.")
     @allure.severity(allure.severity_level.CRITICAL)
     @pytest.mark.parametrize("username", USERS)
-    def test_e2e(self, username):
-        # Log-in
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
-
+    def test_e2e(self):
         # Go to the details page of the product "Sauce Labs Backpack".
         self.products_list_page.go_to_product_details_page("Sauce Labs Backpack")
 
@@ -94,10 +85,6 @@ class TestE2E(BaseTest):
     @allure.description("Start the checkout with one product, click on Cancel on the information page and check that the cart page opens.")
     @allure.severity(allure.severity_level.NORMAL)
     def test_cancel_checkout_from_information_page(self):
-        # Log-in
-        username = ConfigReader.read_config("login", "standard_username")
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         self.products_list_page.go_to_cart()
         self.cart_page.checkout_cart()
@@ -116,10 +103,6 @@ class TestE2E(BaseTest):
     @allure.description("Go to the overview page with one product, click on Cancel and check that the products list opens.")
     @allure.severity(allure.severity_level.NORMAL)
     def test_cancel_checkout_from_overview_page(self):
-        # Log-in
-        username = ConfigReader.read_config("login", "standard_username")
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         self.products_list_page.go_to_cart()
         self.cart_page.checkout_cart()
@@ -146,10 +129,6 @@ class TestE2E(BaseTest):
     @allure.description("Complete a purchase with one product, go back to the products list and check that the cart is empty.")
     @allure.severity(allure.severity_level.NORMAL)
     def test_cart_is_empty_after_purchase(self):
-        # Log-in
-        username = ConfigReader.read_config("login", "standard_username")
-        password = ConfigReader.read_config("login", "password")
-        self.login_page.login(username, password)
         self.products_list_page.add_to_cart("Sauce Labs Backpack")
         self.products_list_page.go_to_cart()
         self.cart_page.checkout_cart()

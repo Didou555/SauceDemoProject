@@ -12,6 +12,7 @@ from pages.login_page import LoginPage
 from pages.overview_page import OverviewPage
 from pages.product_details_page import ProductDetailsPage
 from pages.product_list_page import ProductListPage
+from utils.config import ConfigReader
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
@@ -69,3 +70,16 @@ def setup(request, page):
             name="screenshot on failure",
             attachment_type=allure.attachment_type.PNG,
         )
+
+
+@pytest.fixture
+def username():
+    """Key of the user in config.ini. A test can override it with parametrize("username", ...)."""
+    return "standard_username"
+
+
+@pytest.fixture
+def logged_in(request, setup, username):
+    """Open the site and log in as `username` (standard_username by default)."""
+    password = ConfigReader.read_config("login", "password")
+    request.instance.login_page.login(ConfigReader.read_config("login", username), password)
