@@ -124,7 +124,7 @@ A screenshot is attached to the report when a test fails. Page object actions ar
 
 ## Jenkins
 
-The `Jenkinsfile` defines a declarative pipeline with `agent any`, a 30-minute timeout and timestamps. The steps use `bat`, so the job needs a Windows node.
+The `Jenkinsfile` defines a declarative pipeline with `agent any`, a 30-minute timeout and timestamps. The steps use `bat`, so the job needs a Windows node with Python 3.13 installed.
 
 Parameters:
 
@@ -133,7 +133,7 @@ Parameters:
 
 Stages:
 
-- **Setup**: creates `.venv`, installs `requirements.txt`, and runs `playwright install` for the selected browser.
+- **Setup**: creates `.venv` with Python 3.13 (`py -3.13 -m venv --clear .venv`: the version is pinned and the folder is emptied at each build, so a kept `.venv` can never mix two Python versions), installs `requirements.txt`, and runs `playwright install` for the selected browser.
 - **Tests**: deletes `allure-results` if it exists, then runs pytest with `--browser`, `--alluredir=allure-results` and `PYTEST_ARGS`.
 
 After the stages, a `post { always }` block publishes the results from `allure-results` with the Allure Jenkins plugin.

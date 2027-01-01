@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Setup') {
             steps {
-                bat 'py -m venv .venv'
+                bat 'py -3.13 -m venv --clear .venv'
                 bat '.venv\\Scripts\\python -m pip install -r requirements.txt'
                 bat ".venv\\Scripts\\python -m playwright install ${params.BROWSER}"
             }
