@@ -33,3 +33,38 @@ jobs:
           name: allure-results
           path: allure-results
           if-no-files-found: warn
+
+  report:
+    # Publish the Allure report on GitHub Pages (master only, even if some tests failed).
+    needs: tests
+    if: ${{ !cancelled() && github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: allure-results
+          path: allure-results
+
+      - name: Install Allure command line
+        run: npm install -g allure-commandline
+
+      - name: Generate the Allure report
+        run: allure generate allure-results --clean -o allure-report
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: allure-report
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
