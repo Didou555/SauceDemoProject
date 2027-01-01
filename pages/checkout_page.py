@@ -13,6 +13,7 @@ class CheckoutPage(BasePage):
     POSTAL_CODE = "#postal-code"
     CANCEL_BTN = "#cancel"
     CONTINUE_BTN = "#continue"
+    CHECKOUT_URL = "/checkout-step-one.html"
 
     @allure.step("Continue to the overview page")
     def click_continue(self):

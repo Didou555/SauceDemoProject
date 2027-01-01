@@ -61,7 +61,7 @@ class TestRemoveProductFromCart(BaseTest):
         expect(
             self.cart_page.page,
             "The cart page did not open",
-        ).to_have_url("/cart.html")
+        ).to_have_url(self.cart_page.CART_URL)
         assert self.cart_page.number_products_in_cart() == 0
 
     @allure.story("Remove products from cart")
@@ -134,7 +134,7 @@ class TestRemoveProductFromCart(BaseTest):
         self.login_page.login(username, password)
         self.products_list_page.go_to_cart()
         self.cart_page.checkout_cart()
-        assert "/checkout-step-one.html" not in self.cart_page.url_page()
+        assert self.checkout_page.CHECKOUT_URL not in self.cart_page.url_page()
 
     @allure.story("Remove products from cart")
     @allure.title("Remove a product from the cart as {username}")

@@ -13,6 +13,7 @@ class CartPage(BasePage):
     CHECKOUT_BTN = "#checkout"
     CART_ITEM_LABEL = ".cart_item_label"
     INVENTORY_ITEM_NAME = ".inventory_item_name"
+    CART_URL = "/cart.html"
 
     @allure.step("Remove {product_name} from the cart")
     def remove_product_from_cart(self, product_name):

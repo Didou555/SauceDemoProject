@@ -105,7 +105,7 @@ class TestE2E(BaseTest):
         expect(
             self.cart_page.page,
             "The cart page did not open",
-        ).to_have_url("/cart.html")
+        ).to_have_url(self.cart_page.CART_URL)
         expect(
             self.cart_page.cart_items(),
             "The cart does not contain exactly 1 product(s)",
@@ -174,5 +174,5 @@ class TestE2E(BaseTest):
         expect(
             self.cart_page.page,
             "The cart page did not open",
-        ).to_have_url("/cart.html")
+        ).to_have_url(self.cart_page.CART_URL)
         assert self.cart_page.number_products_in_cart() == 0

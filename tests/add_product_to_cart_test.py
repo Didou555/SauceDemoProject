@@ -67,7 +67,7 @@ class TestAddProductToCart(BaseTest):
         expect(
             self.cart_page.page,
             "The cart page did not open",
-        ).to_have_url("/cart.html")
+        ).to_have_url(self.cart_page.CART_URL)
         assert self.cart_page.number_products_in_cart() == 0
 
     @allure.story("Add products to cart")
