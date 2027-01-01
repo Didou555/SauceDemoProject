@@ -22,13 +22,13 @@ Versions from `requirements.txt`:
 .
 ├── pages/
 │   ├── base_page.py             # BasePage: wrapper around Playwright actions (click, fill, get text, locators)
-│   ├── login_page.py            # Login form and login error message
-│   ├── product_list_page.py     # Inventory page: open product details, add to cart, go to cart
+│   ├── login_page.py            # Login form (field and button locators), login and login error message
+│   ├── product_list_page.py     # Inventory page: open product details, add to cart, go to cart, first product button
 │   ├── product_details_page.py  # Product details: add/remove from cart, back to products
-│   ├── cart_page.py             # Cart: remove product, continue shopping, checkout, count products
-│   ├── checkout_page.py         # Checkout form: first name, last name, postal code
+│   ├── cart_page.py             # Cart: remove product, continue shopping, checkout, count products, product names, cart URL
+│   ├── checkout_page.py         # Checkout form: first name, last name, postal code, checkout URL
 │   ├── overview_page.py         # Order overview: verify page, finish, cancel
-│   └── final_page.py            # Order confirmation page
+│   └── final_page.py            # Order confirmation page: thank-you message, back home
 ├── tests/
 │   ├── conftest.py              # Autouse fixture: opens the base URL, creates the page objects, attaches a screenshot on failure; writes environment.properties
 │   ├── base_test.py             # BaseTest: declares the page object attributes used by the test classes
@@ -147,6 +147,7 @@ The `allure-results` folder is uploaded as the `allure-results` artifact, even w
 ## Design notes
 
 - **Page Object Model**: each page has its own class in `pages/`, all inheriting from `BasePage`, which wraps the Playwright calls. Tests use the page objects created in `tests/conftest.py`.
+- **Tests only call page methods**: selectors, locators and page URLs live in the page objects (`cart_page.get_product_names()`, `login_page.get_error_message()`, `cart_page.CART_URL`, ...). Tests never call `get_locator`, `get_nth` or `get_child`, nor write a selector or a URL themselves. Methods returning a locator (for example `cart_items()`) are there for Playwright `expect(...)` assertions.
 - **Configuration**: user names and passwords are stored in `config.ini` and read through `utils/config.py`.
 - **Base URL**: `base_url` is set in `pytest.ini`; the autouse fixture opens it with `page.goto("/")`.
 - **Markers**: `smoke` (fast tests covering the critical user flows) and `regression` (full regression suite), declared in `pytest.ini`. Every test class is marked `regression`; a subset is also marked `smoke`.
