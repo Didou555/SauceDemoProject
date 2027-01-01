@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 allure-results/
 .pytest_cache/
+.idea/
